@@ -1,0 +1,170 @@
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        <strong>ResearchAI</strong>
+        <small>INTELLIGENCE WORKSPACE</small>
+      </div>
+    </div>
+
+    <p class="nav-label">WORKSPACE</p>
+
+    <button class="nav-item active">▦ Dashboard</button>
+    <button class="nav-item">▤ My Reports</button>
+    <button class="nav-item">◈ Source Verification</button>
+
+    <div class="sidebar-footer">
+      <span class="online-dot"></span>
+      AI Research Agent Online
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">RESEARCH WORKSPACE</span>
+        <h1>AI Research Dashboard</h1>
+        <p>Discover insights. Verify information. Generate reports.</p>
+      </div>
+      <span class="status">● System online</span>
+    </header>
+
+    <section class="search-card">
+      <span class="eyebrow">NEW RESEARCH</span>
+      <h2>What would you like to research?</h2>
+
+      <textarea
+        [(ngModel)]="topic"
+        placeholder="Example: Latest developments in artificial intelligence in healthcare..."
+        rows="4">
+      </textarea>
+
+      <div class="search-footer">
+        <div class="tags">
+          <span>✦ Gemini AI</span>
+          <span>◎ Tavily Search</span>
+          <span>✓ Fact-checking</span>
+        </div>
+
+        <button
+          class="primary-btn"
+          [disabled]="loading || topic.trim().length < 5"
+          (click)="generateReport()">
+
+          {{ loading ? 'Researching...' : 'Generate report →' }}
+        </button>
+      </div>
+    </section>
+
+    <div class="error" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <section class="progress-card" *ngIf="loading">
+      <div class="spinner"></div>
+      <div>
+        <strong>Your research is in progress</strong>
+        <p>Analyzing your topic, searching the web and preparing your report...</p>
+      </div>
+    </section>
+
+    <section class="report-card" *ngIf="result">
+
+      <div class="report-header">
+        <div>
+          <span class="eyebrow">RESEARCH REPORT</span>
+          <h2>{{ result.topic }}</h2>
+          <span class="completed">✓ Report generated</span>
+        </div>
+
+        <button class="download-btn" (click)="downloadPdf()">
+          ↓ Download PDF
+        </button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>{{ result.sources.length }}</strong>
+          <span>Sources</span>
+        </div>
+
+        <div class="stat">
+          <strong>{{ result.fact_checks.length }}</strong>
+          <span>Fact checks</span>
+        </div>
+
+        <div class="stat">
+          <strong>{{ result.research_rounds }}</strong>
+          <span>Research rounds</span>
+        </div>
+      </div>
+
+      <div class="report-content" [innerHTML]="renderedReport"></div>
+
+      <h3>Source verification</h3>
+
+      <div class="source-list">
+        <div class="source" *ngFor="let source of result.sources">
+          <div>
+            <strong>{{ source.title }}</strong>
+            <small>{{ source.category }} · {{ source.domain }}</small>
+            <a [href]="source.url" target="_blank" rel="noopener noreferrer">
+              Open source ↗
+            </a>
+          </div>
+
+          <span class="score">
+            {{ source.credibility_score }}/100
+          </span>
+        </div>
+      </div>
+
+      <h3>Fact-checking results</h3>
+
+      <div class="check-list">
+        <div class="check" *ngFor="let item of result.fact_checks">
+          <strong>{{ item.claim }}</strong>
+          <span class="check-status"
+            [class.supported]="item.status === 'supported'"
+            [class.contradicted]="item.status === 'contradicted'">
+            {{ item.status }}
+          </span>
+          <p>{{ item.explanation }}</p>
+          <small>Sources: {{ item.source_ids.join(', ') }}</small>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="history-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR WORKSPACE</span>
+          <h2>Recent reports</h2>
+        </div>
+      </div>
+
+      <div class="history-list">
+        <button
+          class="history-item"
+          *ngFor="let report of reports"
+          (click)="openReport(report.report_id)">
+
+          <span class="history-icon">▤</span>
+
+          <span class="history-title">
+            <strong>{{ report.topic }}</strong>
+            <small>{{ report.research_rounds }} research round(s)</small>
+          </span>
+
+          <span class="history-arrow">↗</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+</div>
