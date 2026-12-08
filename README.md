@@ -419,9 +419,3 @@ Software Engineer | Full Stack Development | Artificial Intelligence
 
 - GitHub: [MerzoukHafsa](https://github.com/MerzoukHafsa)
 - LinkedIn: [hafsa-merzouk](https://www.linkedin.com/in/hafsa-merzouk/)
-
----
-
-⭐ If you find this project interesting, feel free to explore the repository and share your feedback.
-
-**AI Research Agent — Turning research questions into structured, evidence-based insights.**
