@@ -1,0 +1,12 @@
+
+langchain
+langchain-core
+langchain-openai
+langgraph
+tavily-python
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+langchain-google-genai
+reportlab
